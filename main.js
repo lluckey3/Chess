@@ -1,7 +1,7 @@
 const board=document.getElementById("board");
 const squares=[];
 const labels=[];
-const pieces={};
+const pieces=[];
 const pieceTypes=["pawn","rook","knight","bishop","queen","king"];
 const colors=["white","black"];
 
@@ -10,6 +10,8 @@ function createBoard(){
     const row=document.createElement("div");
     row.className="row";
     for(let j=0;j<8;j++){
+
+      // Create squares
       const square=document.createElement("div");
       square.className="square";
       if((i+j)%2===0)square.classList.add("light");
@@ -19,6 +21,7 @@ function createBoard(){
       square.dataset.row=i;
       square.dataset.col=j;
 
+      // Create column labels
       if(i===7){
         const label=document.createElement("span");
         label.className="coordinate";
@@ -29,6 +32,7 @@ function createBoard(){
         square.appendChild(label);
       }
 
+      // Create row labels
       if(j===7){
         const label=document.createElement("span");
         label.className="coordinate";
@@ -49,13 +53,79 @@ function createBoard(){
 
 function placePieces(){
   for(let color of colors){
-    for(let type of pieceTypes){
-      let piece=document.createElement("div");
-      piece.className=`piece ${color} ${type}`;
-      pieces[`${color}-${type}`]=piece;
+    // Place pawns
+    for(let i=0;i<8;i++){
+      const piece=document.createElement("div");
+      piece.id=`${color}-${pieceTypes[0]}`;
+      piece.className="piece";
+      piece.dataset.type=pieceTypes[0];
+      piece.dataset.color=color;
+      piece.dataset.position=`${String.fromCharCode(97+i)}${color==="white"?"7":"2"}`;
+
+      let icon = document.createElement("img");
+      icon.src=`pieces/${piece.dataset.color}-${piece.dataset.type}.png`;
+      icon.alt=`${piece.dataset.type}`;
+
+      piece.appendChild(icon);
+      pieces.push(piece);
+      squares.find(square => square.dataset.position === piece.dataset.position).appendChild(piece);
+    }
+
+    // Place other pieces LEFT
+    for(let i=1;i<pieceTypes.length-2;i++){
+      const piece=document.createElement("div");
+      piece.id=`${color}-${pieceTypes[i]}`;
+      piece.className="piece";
+      piece.dataset.type=pieceTypes[i];
+      piece.dataset.color=color;
+      piece.dataset.position=`${String.fromCharCode(97+i-1)}${color==="white"?"8":"1"}`;
+
+      let icon = document.createElement("img");
+      icon.src=`pieces/${piece.dataset.color}-${piece.dataset.type}.png`;
+      icon.alt=`${piece.dataset.type}`;
+
+      piece.appendChild(icon);
+      pieces.push(piece);
+      squares.find(square => square.dataset.position === piece.dataset.position).appendChild(piece);
+    }
+
+    // Place other pieces RIGHT
+    for(let i=1;i<pieceTypes.length-2;i++){
+      const piece=document.createElement("div");
+      piece.id=`${color}-${pieceTypes[i]}`;
+      piece.className="piece";
+      piece.dataset.type=pieceTypes[i];
+      piece.dataset.color=color;
+      piece.dataset.position=`${String.fromCharCode(97+(8-i))}${color==="white"?"8":"1"}`;
+
+      let icon = document.createElement("img");
+      icon.src=`pieces/${piece.dataset.color}-${piece.dataset.type}.png`;
+      icon.alt=`${piece.dataset.type}`;
+
+      piece.appendChild(icon);
+      pieces.push(piece);
+      squares.find(square => square.dataset.position === piece.dataset.position).appendChild(piece);
+    }
+
+    // Place king and queen
+    for(let i=pieceTypes.length-2;i<pieceTypes.length;i++){
+      const piece=document.createElement("div");
+      piece.id=`${color}-${pieceTypes[i]}`;
+      piece.className="piece";
+      piece.dataset.type=pieceTypes[i];
+      piece.dataset.color=color;
+      piece.dataset.position=`${String.fromCharCode(97+(i===pieceTypes.length-2?3:4))}${color==="white"?"8":"1"}`;
+
+      let icon = document.createElement("img");
+      icon.src=`pieces/${piece.dataset.color}-${piece.dataset.type}.png`;
+      icon.alt=`${piece.dataset.type}`;
+
+      piece.appendChild(icon);
+      pieces.push(piece);
+      squares.find(square => square.dataset.position === piece.dataset.position).appendChild(piece);
     }
   }
 }
 
 createBoard();
-//placePieces();
+placePieces();
